@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой профиль</title>
+  <meta name="description" content="Личная страница-визитка со всеми соцсетями и контактами.">
+  <meta name="theme-color" content="#0b0d14">
+
+  <!-- Google Fonts for theme customization -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC PERSONAL PROFILE (OPENED BY DEFAULT)                   -->
+  <!-- ===================================================================== -->
+  <div id="view-profile" class="view">
+    <div id="profile-stage" class="profile-stage">
+      <div id="profile-bg-image" class="stage-bg-image"></div>
+      <div id="profile-bg-overlay" class="stage-bg-overlay"></div>
+      <canvas id="profile-fx-canvas" class="stage-fx-canvas"></canvas>
+
+      <div class="profile-topbar">
+        <div></div>
+        <div class="profile-topbar-right">
+          <button class="stage-pill-btn" id="btn-profile-share" title="Скопировать ссылку">🔗 Поделиться</button>
+          <button class="stage-pill-btn stage-icon-pill" id="btn-open-owner-login" title="Вход для владельца">⚙️</button>
+        </div>
+      </div>
+
+      <main class="profile-center-wrap">
+        <div id="profile-card-mount" class="profile-card-mount"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: OWNER EDITOR / THEME STUDIO                                   -->
+  <!-- ===================================================================== -->
+  <div id="view-editor" class="view hidden">
+    <header class="dash-header">
+      <div class="dash-header-left">
+        <div class="brand-logo brand-logo-sm" id="btn-back-to-profile" title="Вернуться на страницу профиля">
+          <span class="brand-icon">✦</span>
+          <span class="brand-name">Мой профиль</span>
+        </div>
+        <span id="editor-mode-chip" class="mode-chip">Локальный режим</span>
+      </div>
+
+      <div class="dash-header-right">
+        <button class="btn btn-ghost btn-sm" id="btn-view-site">👁️ На сайт</button>
+        <button class="btn btn-secondary btn-sm" id="btn-download-json" title="Скачать profile.json для ручной загрузки на GitHub">⬇️ JSON</button>
+        <button class="btn btn-primary btn-sm" id="btn-publish-profile">
+          <span id="publish-btn-text">🚀 Опубликовать</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-owner-logout" title="Выйти из режима владельца">Выйти</button>
+      </div>
+    </header>
+
+    <div class="dash-mobile-switch">
+      <button class="mobile-switch-btn active" data-pane="editor">✏️ Редактор</button>
+      <button class="mobile-switch-btn" data-pane="preview">👁️ Предпросмотр</button>
+    </div>
+
+    <div class="dash-body">
+      <!-- LEFT: EDITOR CONTROLS -->
+      <aside class="dash-editor" id="dash-editor-pane">
+        <nav class="editor-tabs">
+          <button class="editor-tab active" data-tab="profile">👤 Профиль</button>
+          <button class="editor-tab" data-tab="links">🔗 Соцсети</button>
+          <button class="editor-tab" data-tab="themes">🎨 Темы</button>
+          <button class="editor-tab" data-tab="studio">✨ Конструктор</button>
+        </nav>
+
+        <div class="editor-content">
+          <!-- TAB 1: PROFILE -->
+          <section class="tab-panel active" id="tab-profile">
+            <div class="editor-section">
+              <h3>Аватарка</h3>
+              <div class="avatar-upload-row">
+                <div class="avatar-mini-preview" id="editor-avatar-preview">
+                  <span>?</span>
+                </div>
+                <div class="avatar-upload-controls">
+                  <div class="btn-row">
+                    <label class="btn btn-secondary btn-sm file-btn">
+                      📷 Загрузить фото
+                      <input type="file" id="input-avatar-file" accept="image/*" hidden>
+                    </label>
+                    <button class="btn btn-ghost btn-sm" id="btn-remove-avatar">Удалить</button>
+                  </div>
+                  <input type="url" id="input-avatar-url" class="field-input field-sm" placeholder="Или вставь прямую ссылку на картинку (https://...)">
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-section">
+              <h3>Информация о себе</h3>
+              <div class="field-group">
+                <label for="input-display-name">Имя / Ник</label>
+                <input type="text" id="input-display-name" class="field-input" placeholder="Как тебя зовут?" maxlength="50">
+              </div>
+
+              <div class="field-group">
+                <label for="input-handle">Подпись / Тег (например, @timur)</label>
+                <input type="text" id="input-handle" class="field-input" placeholder="@username" maxlength="40">
+              </div>
+
+              <div class="field-group">
+                <label for="input-status">Статус (под аватаркой)</label>
+                <input type="text" id="input-status" class="field-input" placeholder="Например: 🟢 В сети • слушаю музыку" maxlength="60">
+              </div>
+
+              <div class="field-group">
+                <label for="input-location">Город / Локация</label>
+                <input type="text" id="input-location" class="field-input" placeholder="Например: 📍 Москва" maxlength="50">
+              </div>
+
+              <div class="field-group">
+                <label for="input-bio">О себе</label>
+                <textarea id="input-bio" class="field-textarea" rows="3" placeholder="Расскажи о себе пару строк..." maxlength="300"></textarea>
+              </div>
+            </div>
+
+            <div class="editor-section">
+              <h3>Теги / Бейджи</h3>
+              <div class="badge-add-row">
+                <input type="text" id="input-new-badge" class="field-input" placeholder="Например: 🎮 Геймер или 💻 Dev" maxlength="24">
+                <button class="btn btn-secondary btn-sm" id="btn-add-badge">Добавить</button>
+              </div>
+              <div id="editor-badges-list" class="badges-edit-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 2: SOCIAL LINKS -->
+          <section class="tab-panel" id="tab-links">
+            <div class="editor-section">
+              <h3>Быстро добавить соцсеть</h3>
+              <div id="platform-quick-grid" class="platform-quick-grid"></div>
+            </div>
+
+            <div class="editor-section">
+              <div class="section-head-row">
+                <h3>Твои ссылки (<span id="links-count">0</span>)</h3>
+                <button class="btn btn-secondary btn-xs" id="btn-add-custom-link">+ Своя ссылка</button>
+              </div>
+              <div id="editor-links-list" class="links-edit-list"></div>
+              <p id="links-empty-hint" class="empty-hint hidden">Пока нет ссылок. Нажми на любую соцсеть выше, чтобы добавить!</p>
+            </div>
+          </section>
+
+          <!-- TAB 3: PRESET & SAVED THEMES -->
+          <section class="tab-panel" id="tab-themes">
+            <div class="editor-section">
+              <h3>Готовые темы</h3>
+              <p class="section-desc">Выбери готовый стиль — потом его можно доработать в «Конструкторе».</p>
+              <div id="preset-themes-grid" class="themes-grid"></div>
+            </div>
+
+            <div class="editor-section">
+              <div class="section-head-row">
+                <h3>Мои сохранённые темы</h3>
+              </div>
+              <div id="saved-themes-grid" class="themes-grid"></div>
+              <p id="saved-themes-empty" class="empty-hint">
+                Ты ещё не сохранил свою тему. Настрой цвета и фон во вкладке «Конструктор» и нажми «Сохранить тему»!
+              </p>
+            </div>
+          </section>
+
+          <!-- TAB 4: CUSTOM THEME STUDIO & BACKGROUND -->
+          <section class="tab-panel" id="tab-studio">
+            <div class="editor-section">
+              <h3>Фон страницы</h3>
+              <div class="segmented-control" id="bg-type-control">
+                <button class="seg-btn active" data-bg-type="gradient">Градиент</button>
+                <button class="seg-btn" data-bg-type="solid">Цвет</button>
+                <button class="seg-btn" data-bg-type="image">Своя картинка</button>
+              </div>
+
+              <!-- Solid color -->
+              <div id="bg-panel-solid" class="bg-subpanel hidden">
+                <div class="color-row">
+                  <label>Цвет фона</label>
+                  <input type="color" id="ctrl-bg-color" value="#0b0d14">
+                </div>
+              </div>
+
+              <!-- Gradient -->
+              <div id="bg-panel-gradient" class="bg-subpanel">
+                <div class="color-row">
+                  <label>Цвет 1</label>
+                  <input type="color" id="ctrl-grad-1" value="#0f172a">
+                </div>
+                <div class="color-row">
+                  <label>Цвет 2</label>
+                  <input type="color" id="ctrl-grad-2" value="#1e1b4b">
+                </div>
+                <div class="color-row">
+                  <label>Цвет 3</label>
+                  <input type="color" id="ctrl-grad-3" value="#090d16">
+                </div>
+                <div class="range-row">
+                  <label>Угол градиента <span id="val-grad-angle">135°</span></label>
+                  <input type="range" id="ctrl-grad-angle" min="0" max="360" value="135">
+                </div>
+              </div>
+
+              <!-- Custom background image -->
+              <div id="bg-panel-image" class="bg-subpanel hidden">
+                <div class="btn-row">
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    🖼️ Загрузить картинку на фон
+                    <input type="file" id="input-bg-file" accept="image/*" hidden>
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="btn-clear-bg-image">Очистить</button>
+                </div>
+                <input type="url" id="ctrl-bg-image-url" class="field-input field-sm" placeholder="Или вставь ссылку на картинку / GIF (https://...)">
+                <div class="range-row">
+                  <label>Размытие фона <span id="val-bg-blur">0px</span></label>
+                  <input type="range" id="ctrl-bg-blur" min="0" max="24" value="0">
+                </div>
+                <div class="range-row">
+                  <label>Затемнение фона <span id="val-bg-dim">35%</span></label>
+                  <input type="range" id="ctrl-bg-dim" min="0" max="85" value="35">
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-top: 12px;">
+                <label for="ctrl-effect">Анимированный эффект на фоне</label>
+                <select id="ctrl-effect" class="field-select">
+                  <option value="none">Без эффекта</option>
+                  <option value="stars">✨ Звёздное небо</option>
+                  <option value="snow">❄️ Снегопад</option>
+                  <option value="fireflies">🪄 Светлячки</option>
+                  <option value="orbs">🔮 Плавающие сферы</option>
+                  <option value="matrix">💻 Матрица</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="editor-section">
+              <h3>Карточка и цвета</h3>
+              <div class="color-grid">
+                <div class="color-row">
+                  <label>Цвет карточки</label>
+                  <input type="color" id="ctrl-card-color" value="#111827">
+                </div>
+                <div class="color-row">
+                  <label>Акцент</label>
+                  <input type="color" id="ctrl-accent-color" value="#818cf8">
+                </div>
+                <div class="color-row">
+                  <label>Основной текст</label>
+                  <input type="color" id="ctrl-text-color" value="#f8fafc">
+                </div>
+                <div class="color-row">
+                  <label>Вторичный текст</label>
+                  <input type="color" id="ctrl-subtext-color" value="#94a3b8">
+                </div>
+                <div class="color-row">
+                  <label>Цвет рамки</label>
+                  <input type="color" id="ctrl-border-color" value="#ffffff">
+                </div>
+              </div>
+
+              <div class="range-row">
+                <label>Непрозрачность карточки <span id="val-card-opacity">65%</span></label>
+                <input type="range" id="ctrl-card-opacity" min="0" max="100" value="65">
+              </div>
+              <div class="range-row">
+                <label>Стеклянное размытие (Blur) <span id="val-card-blur">18px</span></label>
+                <input type="range" id="ctrl-card-blur" min="0" max="32" value="18">
+              </div>
+              <div class="range-row">
+                <label>Скругление карточки <span id="val-card-radius">24px</span></label>
+                <input type="range" id="ctrl-card-radius" min="0" max="40" value="24">
+              </div>
+              <div class="range-row">
+                <label>Яркость рамки <span id="val-border-opacity">15%</span></label>
+                <input type="range" id="ctrl-border-opacity" min="0" max="100" value="15">
+              </div>
+            </div>
+
+            <div class="editor-section">
+              <h3>Шрифт, аватар и кнопки</h3>
+              <div class="field-group">
+                <label for="ctrl-font">Шрифт</label>
+                <select id="ctrl-font" class="field-select">
+                  <option value="'Inter', sans-serif">Inter (Современный)</option>
+                  <option value="'Space Grotesk', sans-serif">Space Grotesk (Стильный)</option>
+                  <option value="'Rubik', sans-serif">Rubik (Мягкий)</option>
+                  <option value="'Comfortaa', cursive">Comfortaa (Округлый)</option>
+                  <option value="'Playfair Display', serif">Playfair Display (Классика)</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono (Код / Терминал)</option>
+                </select>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="ctrl-avatar-shape">Форма аватарки</label>
+                  <select id="ctrl-avatar-shape" class="field-select">
+                    <option value="circle">Круг</option>
+                    <option value="squircle">Скруглённый квадрат</option>
+                    <option value="square">Квадрат</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="ctrl-avatar-ring">Рамка аватарки</label>
+                  <select id="ctrl-avatar-ring" class="field-select">
+                    <option value="accent">Свечение акцента</option>
+                    <option value="rainbow">Переливающаяся RGB</option>
+                    <option value="solid">Тонкая рамка</option>
+                    <option value="none">Без рамки</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="ctrl-btn-style">Стиль кнопок ссылок</label>
+                  <select id="ctrl-btn-style" class="field-select">
+                    <option value="glass">Стекло (Glass)</option>
+                    <option value="solid">Заливка акцентом</option>
+                    <option value="outline">Контур</option>
+                    <option value="neon">Неон</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="ctrl-btn-radius">Скругление кнопок</label>
+                  <select id="ctrl-btn-radius" class="field-select">
+                    <option value="14">Мягкое</option>
+                    <option value="999">Пилюля</option>
+                    <option value="6">Строгое</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-section">
+              <h3>Сохранить как свою тему</h3>
+              <div class="badge-add-row">
+                <input type="text" id="input-custom-theme-name" class="field-input" placeholder="Название твоей темы..." maxlength="28">
+                <button class="btn btn-primary btn-sm" id="btn-save-custom-theme">⭐ Сохранить тему</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- RIGHT: LIVE PREVIEW -->
+      <section class="dash-preview" id="dash-preview-pane">
+        <div class="preview-toolbar">
+          <span class="preview-title">👁️ Живой предпросмотр</span>
+          <div class="preview-device-toggle">
+            <button class="device-btn active" data-device="mobile" title="Как на телефоне">📱 Телефон</button>
+            <button class="device-btn" data-device="desktop" title="Во всю ширину">🖥️ ПК</button>
+          </div>
+        </div>
+        <div class="preview-viewport-wrap">
+          <div id="preview-frame" class="preview-frame mobile">
+            <div id="preview-stage" class="profile-stage preview-stage">
+              <div id="preview-bg-image" class="stage-bg-image"></div>
+              <div id="preview-bg-overlay" class="stage-bg-overlay"></div>
+              <canvas id="preview-fx-canvas" class="stage-fx-canvas"></canvas>
+              <div class="profile-center-wrap preview-center">
+                <div id="preview-card-mount" class="profile-card-mount"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER LOGIN MODAL (GITHUB TOKEN OR LOCAL PREVIEW)                     -->
+  <!-- ===================================================================== -->
+  <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-login" aria-label="Закрыть">✕</button>
+      <div class="modal-brand">🔑 Вход владельца</div>
+      <p class="modal-desc">
+        Войди со своим GitHub-токеном, чтобы редактировать профиль и публиковать изменения прямо с сайта.
+      </p>
+
+      <form id="owner-login-form" class="auth-form">
+        <div class="two-col">
+          <div class="field-group">
+            <label for="login-gh-owner">Ник на GitHub</label>
+            <input type="text" id="login-gh-owner" class="field-input" placeholder="timurdev" autocomplete="username">
+          </div>
+          <div class="field-group">
+            <label for="login-gh-repo">Репозиторий</label>
+            <input type="text" id="login-gh-repo" class="field-input" placeholder="timurdev.github.io">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="login-gh-token">GitHub Personal Access Token</label>
+          <input type="password" id="login-gh-token" class="field-input" placeholder="github_pat_..." autocomplete="current-password">
+          <small class="field-hint">Токен хранится только в твоём браузере и нужен для сохранения в твой репозиторий.</small>
+        </div>
+
+        <div id="login-error" class="auth-error hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="btn-gh-login-submit">Войти через GitHub</button>
+      </form>
+
+      <div class="modal-divider"><span>или</span></div>
+
+      <button type="button" class="btn btn-secondary btn-full" id="btn-enter-local-editor">
+        🎨 Открыть редактор локально (без GitHub)
+      </button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

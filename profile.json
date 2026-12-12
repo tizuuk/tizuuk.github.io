@@ -1,0 +1,58 @@
+{
+  "display_name": "tizuuk",
+  "handle": "@tizuuk",
+  "status_text": "🟢 В сети",
+  "location": "📍 Москва",
+  "bio": "Привет! Здесь собраны все мои соцсети и контакты ✨",
+  "avatar_url": "",
+  "badges": [
+    "✨ Личный профиль",
+    "🎮 Геймер"
+  ],
+  "links": [
+    {
+      "id": "link-tg",
+      "platform": "telegram",
+      "title": "Мой Telegram",
+      "subtitle": "Написать в личку",
+      "url": "https://t.me/username",
+      "copyOnly": false
+    },
+    {
+      "id": "link-dc",
+      "platform": "discord",
+      "title": "Discord",
+      "subtitle": "Нажми, чтобы скопировать ник",
+      "url": "username",
+      "copyOnly": true
+    }
+  ],
+  "theme_id": "midnight-glass",
+  "custom_theme": {
+    "bgType": "gradient",
+    "bgColor": "#0b0d14",
+    "grad1": "#0f172a",
+    "grad2": "#1e1b4b",
+    "grad3": "#090d16",
+    "gradAngle": 135,
+    "bgImage": "",
+    "bgBlur": 0,
+    "bgDim": 35,
+    "effect": "stars",
+    "cardColor": "#111827",
+    "cardOpacity": 65,
+    "cardBlur": 18,
+    "cardRadius": 24,
+    "borderColor": "#ffffff",
+    "borderOpacity": 16,
+    "accentColor": "#818cf8",
+    "textColor": "#f8fafc",
+    "subtextColor": "#94a3b8",
+    "font": "'Inter', sans-serif",
+    "avatarShape": "circle",
+    "avatarRing": "accent",
+    "btnStyle": "glass",
+    "btnRadius": 14
+  },
+  "saved_themes": []
+}
