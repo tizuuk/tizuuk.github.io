@@ -1707,9 +1707,17 @@
   // ==========================================================================
 
   async function init() {
-    renderPlatformQuickGrid();
-    bindEvents();
-    await loadPublicProfileData();
+    try {
+      renderPlatformQuickGrid();
+      bindEvents();
+    } catch (err) {
+      console.error("Init UI error:", err);
+    }
+    try {
+      await loadPublicProfileData();
+    } catch (err) {
+      console.error("Load profile error:", err);
+    }
     showPublicProfile();
 
     if (window.location.hash === "#admin") {
