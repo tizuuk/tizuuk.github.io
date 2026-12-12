@@ -414,8 +414,29 @@
   function sanitizeImageUrl(url) {
     const trimmed = String(url || "").trim();
     if (!trimmed) return "";
-    if (/^(https?:|data:image\/|assets\/|\.\/assets\/)/i.test(trimmed)) return trimmed;
+    if (/^(https?:|data:image\/)/i.test(trimmed)) return trimmed;
+    if (/^(?:\.\/)?assets\//i.test(trimmed)) {
+      const cleanPath = trimmed.replace(/^\.\//, "");
+      const repoInfo = (state && state.auth && state.auth.owner && state.auth.repo)
+        ? state.auth
+        : detectGitHubRepo();
+      if (repoInfo.owner && repoInfo.repo) {
+        return rawGitHubUrl(repoInfo.owner, repoInfo.repo, repoInfo.branch || "main", cleanPath);
+      }
+      return cleanPath;
+    }
     return "";
+  }
+
+  function rawGitHubUrl(owner, repo, branch, path) {
+    return `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${path}`;
+  }
+
+  function extractBase64FromDataUrl(dataUrl) {
+    if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) return null;
+    const commaIdx = dataUrl.indexOf(",");
+    if (commaIdx === -1) return null;
+    return dataUrl.slice(commaIdx + 1);
   }
 
   function hexToRgba(hex, alpha01) {
@@ -971,6 +992,10 @@
   }
 
   function openEditor() {
+    if (!state.auth || !state.auth.token) {
+      openLoginModal();
+      return;
+    }
     publicFx.stop();
     document.getElementById("view-profile").classList.add("hidden");
     document.getElementById("view-editor").classList.remove("hidden");
@@ -981,13 +1006,8 @@
     state.dirty = false;
 
     const chip = document.getElementById("editor-mode-chip");
-    if (state.auth && state.auth.token) {
-      chip.textContent = `GitHub: ${state.auth.owner}/${state.auth.repo}`;
-      chip.classList.add("connected");
-    } else {
-      chip.textContent = "Локальный режим";
-      chip.classList.remove("connected");
-    }
+    chip.textContent = `GitHub: ${state.auth.owner}/${state.auth.repo}`;
+    chip.classList.add("connected");
 
     document.title = "Редактор профиля";
     populateEditorFromDraft();
@@ -1008,12 +1028,7 @@
   function updatePublishButton() {
     const btn = document.getElementById("btn-publish-profile");
     const txt = document.getElementById("publish-btn-text");
-    const isGh = Boolean(state.auth && state.auth.token);
-    if (isGh) {
-      txt.textContent = state.dirty ? "Опубликовать*" : "Опубликовано";
-    } else {
-      txt.textContent = state.dirty ? "Сохранить*" : "Сохранено";
-    }
+    txt.textContent = state.dirty ? "Опубликовать*" : "Опубликовано";
     btn.classList.toggle("btn-primary", state.dirty);
     btn.classList.toggle("btn-secondary", !state.dirty);
   }
@@ -1311,72 +1326,79 @@
   }
 
   // ==========================================================================
-  // PUBLISH / DOWNLOAD
+  // PUBLISH TO GITHUB
   // ==========================================================================
 
   async function publishProfile() {
     if (!state.draft) return;
+    if (!state.auth || !state.auth.token) {
+      openLoginModal();
+      return;
+    }
+
     const btn = document.getElementById("btn-publish-profile");
     btn.disabled = true;
 
     try {
       const toSave = JSON.parse(JSON.stringify(state.draft));
+      const { owner, repo, branch, token } = state.auth;
+      showToast("Публикую изменения в GitHub...");
 
-      if (state.auth && state.auth.token) {
-        const { owner, repo, branch, token } = state.auth;
-        showToast("Публикую изменения в GitHub...");
-
-        // Upload avatar image to assets/ if newly chosen from file
-        if (state.pendingUploads.avatarBase64) {
-          const avatarPath = `assets/avatar-${Date.now()}.webp`;
-          await ghPutFile(owner, repo, branch, avatarPath, state.pendingUploads.avatarBase64, "Update avatar", token);
-          toSave.avatar_url = avatarPath;
-          state.draft.avatar_url = avatarPath;
-          state.pendingUploads.avatarBase64 = null;
-        }
-
-        // Upload background image to assets/ if newly chosen from file
-        if (state.pendingUploads.bgBase64 && toSave.custom_theme.bgType === "image") {
-          const bgPath = `assets/bg-${Date.now()}.webp`;
-          await ghPutFile(owner, repo, branch, bgPath, state.pendingUploads.bgBase64, "Update background image", token);
-          toSave.custom_theme.bgImage = bgPath;
-          state.draft.custom_theme.bgImage = bgPath;
-          state.pendingUploads.bgBase64 = null;
-        }
-
-        // Commit profile.json
-        const jsonStr = JSON.stringify(toSave, null, 2);
-        await ghPutFile(owner, repo, branch, "profile.json", utf8ToBase64(jsonStr), "Update profile", token);
-
-        state.profile = JSON.parse(JSON.stringify(toSave));
-        localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ profile: state.profile, savedAt: Date.now() }));
-        state.dirty = false;
-        updatePublishButton();
-        showToast("Опубликовано! GitHub Pages обновит сайт через ~30 сек", "success");
-      } else {
-        // Local mode: save to localStorage
-        state.profile = JSON.parse(JSON.stringify(toSave));
-        localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ profile: state.profile, savedAt: Date.now() }));
-        state.dirty = false;
-        updatePublishButton();
-        showToast("Сохранено локально! Для публикации на GitHub войди с токеном или скачай JSON.", "success");
+      // 1. Upload avatar if newly selected OR stored as data:image URL
+      const avatarB64 = state.pendingUploads.avatarBase64 || extractBase64FromDataUrl(toSave.avatar_url);
+      if (avatarB64) {
+        const avatarPath = `assets/avatar-${Date.now()}.webp`;
+        await ghPutFile(owner, repo, branch, avatarPath, avatarB64, "Update avatar", token);
+        const instantUrl = rawGitHubUrl(owner, repo, branch, avatarPath);
+        toSave.avatar_url = instantUrl;
+        state.draft.avatar_url = instantUrl;
+        state.pendingUploads.avatarBase64 = null;
       }
+
+      // 2. Upload background image if newly selected OR stored as data:image URL
+      const bgB64 = state.pendingUploads.bgBase64 || extractBase64FromDataUrl(toSave.custom_theme.bgImage);
+      if (bgB64 && toSave.custom_theme.bgType === "image") {
+        const bgPath = `assets/bg-${Date.now()}.webp`;
+        await ghPutFile(owner, repo, branch, bgPath, bgB64, "Update background image", token);
+        const instantBgUrl = rawGitHubUrl(owner, repo, branch, bgPath);
+        toSave.custom_theme.bgImage = instantBgUrl;
+        state.draft.custom_theme.bgImage = instantBgUrl;
+        state.pendingUploads.bgBase64 = null;
+      }
+
+      // 3. Upload any data:image backgrounds inside saved custom themes
+      if (Array.isArray(toSave.saved_themes)) {
+        for (let i = 0; i < toSave.saved_themes.length; i++) {
+          const st = toSave.saved_themes[i];
+          const stBgB64 = st && st.config ? extractBase64FromDataUrl(st.config.bgImage) : null;
+          if (stBgB64) {
+            const themeBgPath = `assets/theme-bg-${Date.now()}-${i}.webp`;
+            await ghPutFile(owner, repo, branch, themeBgPath, stBgB64, "Update saved theme background", token);
+            const instantThemeBgUrl = rawGitHubUrl(owner, repo, branch, themeBgPath);
+            st.config.bgImage = instantThemeBgUrl;
+            if (state.draft.saved_themes[i] && state.draft.saved_themes[i].config) {
+              state.draft.saved_themes[i].config.bgImage = instantThemeBgUrl;
+            }
+          }
+        }
+      }
+
+      // 4. Commit profile.json
+      const jsonStr = JSON.stringify(toSave, null, 2);
+      await ghPutFile(owner, repo, branch, "profile.json", utf8ToBase64(jsonStr), "Update profile", token);
+
+      state.profile = JSON.parse(JSON.stringify(toSave));
+      localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ profile: state.profile, savedAt: Date.now() }));
+      state.dirty = false;
+      renderAvatarMiniPreview();
+      renderLivePreview();
+      updatePublishButton();
+      showToast("Опубликовано! Изменения сохранены в GitHub", "success");
     } catch (err) {
       showToast("Ошибка публикации: " + err.message, "error");
     } finally {
       btn.disabled = false;
     }
-  }
-
-  function downloadProfileJson() {
-    if (!state.draft) return;
-    const blob = new Blob([JSON.stringify(state.draft, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "profile.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    showToast("Файл profile.json скачан! Замени им файл в репозитории.", "success");
   }
 
   // ==========================================================================
@@ -1452,15 +1474,9 @@
       }
     });
 
-    document.getElementById("btn-enter-local-editor").addEventListener("click", () => {
-      closeLoginModal();
-      openEditor();
-    });
-
     // Editor header buttons
     document.getElementById("btn-back-to-profile").addEventListener("click", showPublicProfile);
     document.getElementById("btn-view-site").addEventListener("click", showPublicProfile);
-    document.getElementById("btn-download-json").addEventListener("click", downloadProfileJson);
     document.getElementById("btn-publish-profile").addEventListener("click", publishProfile);
 
     document.getElementById("btn-owner-logout").addEventListener("click", () => {
