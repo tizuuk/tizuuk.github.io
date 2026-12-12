@@ -745,15 +745,47 @@ button, input, textarea, select { font-family: inherit; }
 }
 
 .bio-link-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--theme-text, #f8fafc);
+}
+
+.bio-link-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.ui-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.platform-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.bio-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+.bio-link-arrow svg {
+  width: 15px;
+  height: 15px;
 }
 
 .bio-link-info {

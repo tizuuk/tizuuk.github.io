@@ -271,19 +271,82 @@
     }
   ];
 
+  const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+  const ICON_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+
   const PLATFORMS = [
-    { id: "telegram", name: "Telegram", icon: "✈️", placeholder: "https://t.me/username" },
-    { id: "vk", name: "VK", icon: "💙", placeholder: "https://vk.com/username" },
-    { id: "instagram", name: "Instagram", icon: "📸", placeholder: "https://instagram.com/username" },
-    { id: "tiktok", name: "TikTok", icon: "🎵", placeholder: "https://tiktok.com/@username" },
-    { id: "youtube", name: "YouTube", icon: "▶️", placeholder: "https://youtube.com/@channel" },
-    { id: "discord", name: "Discord", icon: "🎮", placeholder: "username (или ссылка на сервер)" },
-    { id: "twitch", name: "Twitch", icon: "🟣", placeholder: "https://twitch.tv/username" },
-    { id: "steam", name: "Steam", icon: "🕹️", placeholder: "https://steamcommunity.com/id/..." },
-    { id: "github", name: "GitHub", icon: "💻", placeholder: "https://github.com/username" },
-    { id: "spotify", name: "Spotify", icon: "🎧", placeholder: "https://open.spotify.com/..." },
-    { id: "x", name: "X / Twitter", icon: "𝕏", placeholder: "https://x.com/username" },
-    { id: "custom", name: "Сайт / Другое", icon: "🌐", placeholder: "https://..." }
+    {
+      id: "telegram",
+      name: "Telegram",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.93 3.24a1.2 1.2 0 0 0-1.26-.17L2.5 10.22a1.15 1.15 0 0 0 .06 2.16l4.46 1.48 1.72 5.38a1 1 0 0 0 1.67.4l2.52-2.44 4.53 3.33a1.2 1.2 0 0 0 1.88-.72l3.02-15.2a1.2 1.2 0 0 0-.43-1.37Zm-4.27 4.2-7.43 6.72-.28 2.98-1.3-4.08 9.01-5.62Z"/></svg>`,
+      placeholder: "https://t.me/username"
+    },
+    {
+      id: "vk",
+      name: "VK",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.78 17.5c-5.98 0-9.39-4.1-9.53-10.92h3c.1 5 2.3 7.12 4.05 7.56V6.58h2.83v4.31c1.73-.19 3.55-2.16 4.16-4.31h2.83c-.47 2.66-2.45 4.63-3.85 5.44 1.4.66 3.65 2.38 4.51 5.48h-3.12c-.67-2.08-2.33-3.69-4.55-3.91v3.91h-.33Z"/></svg>`,
+      placeholder: "https://vk.com/username"
+    },
+    {
+      id: "instagram",
+      name: "Instagram",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+      placeholder: "https://instagram.com/username"
+    },
+    {
+      id: "tiktok",
+      name: "TikTok",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>`,
+      placeholder: "https://tiktok.com/@username"
+    },
+    {
+      id: "youtube",
+      name: "YouTube",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95C2 8.9 2 12 2 12s0 3.1.42 4.81a2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95C22 15.1 22 12 22 12s0-3.1-.42-4.81ZM10 15.2V8.8L15.6 12 10 15.2Z"/></svg>`,
+      placeholder: "https://youtube.com/@channel"
+    },
+    {
+      id: "discord",
+      name: "Discord",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33A16.9 16.9 0 0 0 15.1 4c-.18.32-.39.75-.53 1.09a15.7 15.7 0 0 0-5.14 0C9.29 4.75 9.08 4.32 8.9 4a16.9 16.9 0 0 0-4.17 1.33C2.08 9.33 1.36 13.23 1.72 17.07a17.1 17.1 0 0 0 5.1 2.6c.41-.56.78-1.16 1.09-1.8-.6-.23-1.17-.51-1.71-.84.14-.11.28-.22.41-.34 3.3 1.54 6.89 1.54 10.16 0 .14.12.27.23.41.34-.54.33-1.11.61-1.71.84.31.64.68 1.24 1.09 1.8a17.1 17.1 0 0 0 5.1-2.6c.42-4.45-.72-8.31-2.39-11.74ZM8.68 14.7c-1 0-1.82-.93-1.82-2.06 0-1.14.8-2.07 1.82-2.07s1.83.93 1.82 2.07c0 1.13-.8 2.06-1.82 2.06Zm6.64 0c-1 0-1.82-.93-1.82-2.06 0-1.14.8-2.07 1.82-2.07s1.83.93 1.82 2.07c0 1.13-.8 2.06-1.82 2.06Z"/></svg>`,
+      placeholder: "username (или ссылка на сервер)"
+    },
+    {
+      id: "twitch",
+      name: "Twitch",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.26 3 3 6.24v12.92h4.42V22l2.53-2.84h3.8L21 12.16V3H4.26Zm14.84 8.21-2.84 2.84h-4.42l-2.53 2.53v-2.53H5.84V4.9h13.26v6.31ZM15.63 7.1h-1.9v4.42h1.9V7.1Zm-4.42 0h-1.9v4.42h1.9V7.1Z"/></svg>`,
+      placeholder: "https://twitch.tv/username"
+    },
+    {
+      id: "steam",
+      name: "Steam",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.95 9.05l5.36 2.22a2.84 2.84 0 0 1 1.6-.49l2.4-3.48v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.42 2.44a2.84 2.84 0 0 1-5.58.78L2.24 14.6A10 10 0 1 0 12 2Zm-3.1 14.88-1.22-.5a2.13 2.13 0 0 0 3.92-1.18 2.13 2.13 0 0 0-2.13-2.13c-.15 0-.3.02-.44.05l1.26.52a1.56 1.56 0 1 1-1.39 3.24Zm6.3-5.14a2.53 2.53 0 1 0 0-5.06 2.53 2.53 0 0 0 0 5.06Zm0-4.12a1.59 1.59 0 1 1 0 3.18 1.59 1.59 0 0 1 0-3.18Z"/></svg>`,
+      placeholder: "https://steamcommunity.com/id/..."
+    },
+    {
+      id: "github",
+      name: "GitHub",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>`,
+      placeholder: "https://github.com/username"
+    },
+    {
+      id: "spotify",
+      name: "Spotify",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.62.62 0 0 1-.86.2c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 0 1-.28-1.22c3.82-.87 7.09-.5 9.73 1.12.3.18.39.57.21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.7-1.65-6.8-2.13-9.99-1.17a.78.78 0 1 1-.45-1.5c3.64-1.1 8.16-.57 11.25 1.33.37.23.49.71.26 1.08Zm.11-2.84c-3.23-1.92-8.56-2.1-11.65-1.16a.94.94 0 0 1-.54-1.8c3.54-1.07 9.43-.87 13.15 1.34a.94.94 0 0 1-.96 1.62Z"/></svg>`,
+      placeholder: "https://open.spotify.com/..."
+    },
+    {
+      id: "x",
+      name: "X / Twitter",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>`,
+      placeholder: "https://x.com/username"
+    },
+    {
+      id: "custom",
+      name: "Сайт / Другое",
+      icon: `<svg class="platform-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>`,
+      placeholder: "https://..."
+    }
   ];
 
   function getDefaultThemeConfig() {
@@ -292,20 +355,20 @@
 
   function getDefaultProfile() {
     return {
-      display_name: "Твоё Имя",
-      handle: "@username",
-      status_text: "🟢 В сети",
-      location: "📍 Москва",
-      bio: "Привет! Здесь собраны все мои соцсети и контакты ✨",
+      display_name: "tizuuk",
+      handle: "@tizuuk",
+      status_text: "В сети",
+      location: "",
+      bio: "Здесь собраны все мои соцсети и контакты",
       avatar_url: "",
-      badges: ["✨ Личный профиль", "🎮 Геймер"],
+      badges: [],
       links: [
         {
           id: "link-tg",
           platform: "telegram",
-          title: "Мой Telegram",
+          title: "Telegram",
           subtitle: "Написать в личку",
-          url: "https://t.me/username",
+          url: "https://t.me/tizuuk",
           copyOnly: false
         },
         {
@@ -313,7 +376,7 @@
           platform: "discord",
           title: "Discord",
           subtitle: "Нажми, чтобы скопировать ник",
-          url: "username",
+          url: "tizuuk",
           copyOnly: true
         }
       ],
@@ -783,7 +846,7 @@
                     <div class="bio-link-title">${safeTitle}</div>
                     ${safeSub}
                   </span>
-                  <span class="bio-link-arrow">📋</span>
+                  <span class="bio-link-arrow">${ICON_COPY}</span>
                 </button>`;
             }
 
@@ -795,7 +858,7 @@
                   <div class="bio-link-title">${safeTitle}</div>
                   ${safeSub}
                 </span>
-                <span class="bio-link-arrow">↗</span>
+                <span class="bio-link-arrow">${ICON_ARROW}</span>
               </a>`;
           })
           .join("")}</div>`
@@ -947,9 +1010,9 @@
     const txt = document.getElementById("publish-btn-text");
     const isGh = Boolean(state.auth && state.auth.token);
     if (isGh) {
-      txt.textContent = state.dirty ? "🚀 Опубликовать*" : "✓ Опубликовано";
+      txt.textContent = state.dirty ? "Опубликовать*" : "Опубликовано";
     } else {
-      txt.textContent = state.dirty ? "💾 Сохранить*" : "✓ Сохранено";
+      txt.textContent = state.dirty ? "Сохранить*" : "Сохранено";
     }
     btn.classList.toggle("btn-primary", state.dirty);
     btn.classList.toggle("btn-secondary", !state.dirty);
@@ -1289,7 +1352,7 @@
         localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ profile: state.profile, savedAt: Date.now() }));
         state.dirty = false;
         updatePublishButton();
-        showToast("Опубликовано! GitHub Pages обновит сайт через ~30 сек 🚀", "success");
+        showToast("Опубликовано! GitHub Pages обновит сайт через ~30 сек", "success");
       } else {
         // Local mode: save to localStorage
         state.profile = JSON.parse(JSON.stringify(toSave));
@@ -1346,7 +1409,7 @@
     document.getElementById("btn-profile-share").addEventListener("click", async () => {
       const cleanUrl = window.location.href.split("#")[0];
       await copyText(cleanUrl);
-      showToast("Ссылка скопирована! Можно вставлять в Telegram 📋", "success");
+      showToast("Ссылка скопирована! Можно вставлять в Telegram", "success");
     });
 
     document.getElementById("btn-open-owner-login").addEventListener("click", openLoginModal);
@@ -1379,7 +1442,7 @@
         state.auth = { owner, repo, branch, token };
         saveAuth(state.auth);
         closeLoginModal();
-        showToast("Вход выполнен! Теперь изменения публикуются прямо в GitHub 🚀", "success");
+        showToast("Вход выполнен! Теперь изменения публикуются прямо в GitHub", "success");
         openEditor();
       } catch (err) {
         errBox.textContent = err.message;
@@ -1619,7 +1682,7 @@
       inp.value = "";
       renderThemesGrids();
       markDirty();
-      showToast(`Своя тема «${name}» сохранена во вкладке «Темы» ⭐`, "success");
+      showToast(`Своя тема «${name}» сохранена во вкладке «Темы»`, "success");
     });
   }
 

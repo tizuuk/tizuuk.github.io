@@ -30,8 +30,13 @@
       <div class="profile-topbar">
         <div></div>
         <div class="profile-topbar-right">
-          <button class="stage-pill-btn" id="btn-profile-share" title="Скопировать ссылку">🔗 Поделиться</button>
-          <button class="stage-pill-btn stage-icon-pill" id="btn-open-owner-login" title="Вход для владельца">⚙️</button>
+          <button class="stage-pill-btn" id="btn-profile-share" title="Скопировать ссылку">
+            <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Поделиться</span>
+          </button>
+          <button class="stage-pill-btn stage-icon-pill" id="btn-open-owner-login" title="Вход для владельца" aria-label="Настройки">
+            <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
         </div>
       </div>
 
@@ -48,35 +53,44 @@
     <header class="dash-header">
       <div class="dash-header-left">
         <div class="brand-logo brand-logo-sm" id="btn-back-to-profile" title="Вернуться на страницу профиля">
-          <span class="brand-icon">✦</span>
+          <span class="brand-icon">
+            <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
           <span class="brand-name">Мой профиль</span>
         </div>
         <span id="editor-mode-chip" class="mode-chip">Локальный режим</span>
       </div>
 
       <div class="dash-header-right">
-        <button class="btn btn-ghost btn-sm" id="btn-view-site">👁️ На сайт</button>
-        <button class="btn btn-secondary btn-sm" id="btn-download-json" title="Скачать profile.json для ручной загрузки на GitHub">⬇️ JSON</button>
+        <button class="btn btn-ghost btn-sm" id="btn-view-site">
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>На сайт</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-download-json" title="Скачать profile.json для ручной загрузки на GitHub">
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>JSON</span>
+        </button>
         <button class="btn btn-primary btn-sm" id="btn-publish-profile">
-          <span id="publish-btn-text">🚀 Опубликовать</span>
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="publish-btn-text">Опубликовать</span>
         </button>
         <button class="btn btn-ghost btn-sm" id="btn-owner-logout" title="Выйти из режима владельца">Выйти</button>
       </div>
     </header>
 
     <div class="dash-mobile-switch">
-      <button class="mobile-switch-btn active" data-pane="editor">✏️ Редактор</button>
-      <button class="mobile-switch-btn" data-pane="preview">👁️ Предпросмотр</button>
+      <button class="mobile-switch-btn active" data-pane="editor">Редактор</button>
+      <button class="mobile-switch-btn" data-pane="preview">Предпросмотр</button>
     </div>
 
     <div class="dash-body">
       <!-- LEFT: EDITOR CONTROLS -->
       <aside class="dash-editor" id="dash-editor-pane">
         <nav class="editor-tabs">
-          <button class="editor-tab active" data-tab="profile">👤 Профиль</button>
-          <button class="editor-tab" data-tab="links">🔗 Соцсети</button>
-          <button class="editor-tab" data-tab="themes">🎨 Темы</button>
-          <button class="editor-tab" data-tab="studio">✨ Конструктор</button>
+          <button class="editor-tab active" data-tab="profile">Профиль</button>
+          <button class="editor-tab" data-tab="links">Соцсети</button>
+          <button class="editor-tab" data-tab="themes">Темы</button>
+          <button class="editor-tab" data-tab="studio">Конструктор</button>
         </nav>
 
         <div class="editor-content">
@@ -91,7 +105,8 @@
                 <div class="avatar-upload-controls">
                   <div class="btn-row">
                     <label class="btn btn-secondary btn-sm file-btn">
-                      📷 Загрузить фото
+                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <span>Загрузить фото</span>
                       <input type="file" id="input-avatar-file" accept="image/*" hidden>
                     </label>
                     <button class="btn btn-ghost btn-sm" id="btn-remove-avatar">Удалить</button>
@@ -109,18 +124,18 @@
               </div>
 
               <div class="field-group">
-                <label for="input-handle">Подпись / Тег (например, @timur)</label>
+                <label for="input-handle">Подпись / Тег (например, @tizuuk)</label>
                 <input type="text" id="input-handle" class="field-input" placeholder="@username" maxlength="40">
               </div>
 
               <div class="field-group">
                 <label for="input-status">Статус (под аватаркой)</label>
-                <input type="text" id="input-status" class="field-input" placeholder="Например: 🟢 В сети • слушаю музыку" maxlength="60">
+                <input type="text" id="input-status" class="field-input" placeholder="Например: В сети • слушаю музыку" maxlength="60">
               </div>
 
               <div class="field-group">
                 <label for="input-location">Город / Локация</label>
-                <input type="text" id="input-location" class="field-input" placeholder="Например: 📍 Москва" maxlength="50">
+                <input type="text" id="input-location" class="field-input" placeholder="Например: Москва" maxlength="50">
               </div>
 
               <div class="field-group">
@@ -132,7 +147,7 @@
             <div class="editor-section">
               <h3>Теги / Бейджи</h3>
               <div class="badge-add-row">
-                <input type="text" id="input-new-badge" class="field-input" placeholder="Например: 🎮 Геймер или 💻 Dev" maxlength="24">
+                <input type="text" id="input-new-badge" class="field-input" placeholder="Например: Dev или Designer" maxlength="24">
                 <button class="btn btn-secondary btn-sm" id="btn-add-badge">Добавить</button>
               </div>
               <div id="editor-badges-list" class="badges-edit-list"></div>
@@ -152,7 +167,7 @@
                 <button class="btn btn-secondary btn-xs" id="btn-add-custom-link">+ Своя ссылка</button>
               </div>
               <div id="editor-links-list" class="links-edit-list"></div>
-              <p id="links-empty-hint" class="empty-hint hidden">Пока нет ссылок. Нажми на любую соцсеть выше, чтобы добавить!</p>
+              <p id="links-empty-hint" class="empty-hint hidden">Пока нет ссылок. Нажми на любую соцсеть выше, чтобы добавить.</p>
             </div>
           </section>
 
@@ -170,7 +185,7 @@
               </div>
               <div id="saved-themes-grid" class="themes-grid"></div>
               <p id="saved-themes-empty" class="empty-hint">
-                Ты ещё не сохранил свою тему. Настрой цвета и фон во вкладке «Конструктор» и нажми «Сохранить тему»!
+                Ты ещё не сохранил свою тему. Настрой цвета и фон во вкладке «Конструктор» и нажми «Сохранить тему».
               </p>
             </div>
           </section>
@@ -217,7 +232,8 @@
               <div id="bg-panel-image" class="bg-subpanel hidden">
                 <div class="btn-row">
                   <label class="btn btn-secondary btn-sm file-btn">
-                    🖼️ Загрузить картинку на фон
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Загрузить картинку на фон</span>
                     <input type="file" id="input-bg-file" accept="image/*" hidden>
                   </label>
                   <button class="btn btn-ghost btn-sm" id="btn-clear-bg-image">Очистить</button>
@@ -237,11 +253,11 @@
                 <label for="ctrl-effect">Анимированный эффект на фоне</label>
                 <select id="ctrl-effect" class="field-select">
                   <option value="none">Без эффекта</option>
-                  <option value="stars">✨ Звёздное небо</option>
-                  <option value="snow">❄️ Снегопад</option>
-                  <option value="fireflies">🪄 Светлячки</option>
-                  <option value="orbs">🔮 Плавающие сферы</option>
-                  <option value="matrix">💻 Матрица</option>
+                  <option value="stars">Звёздное небо</option>
+                  <option value="snow">Снегопад</option>
+                  <option value="fireflies">Светлячки</option>
+                  <option value="orbs">Плавающие сферы</option>
+                  <option value="matrix">Матрица</option>
                 </select>
               </div>
             </div>
@@ -348,7 +364,7 @@
               <h3>Сохранить как свою тему</h3>
               <div class="badge-add-row">
                 <input type="text" id="input-custom-theme-name" class="field-input" placeholder="Название твоей темы..." maxlength="28">
-                <button class="btn btn-primary btn-sm" id="btn-save-custom-theme">⭐ Сохранить тему</button>
+                <button class="btn btn-primary btn-sm" id="btn-save-custom-theme">Сохранить тему</button>
               </div>
             </div>
           </section>
@@ -358,10 +374,10 @@
       <!-- RIGHT: LIVE PREVIEW -->
       <section class="dash-preview" id="dash-preview-pane">
         <div class="preview-toolbar">
-          <span class="preview-title">👁️ Живой предпросмотр</span>
+          <span class="preview-title">Живой предпросмотр</span>
           <div class="preview-device-toggle">
-            <button class="device-btn active" data-device="mobile" title="Как на телефоне">📱 Телефон</button>
-            <button class="device-btn" data-device="desktop" title="Во всю ширину">🖥️ ПК</button>
+            <button class="device-btn active" data-device="mobile" title="Как на телефоне">Телефон</button>
+            <button class="device-btn" data-device="desktop" title="Во всю ширину">ПК</button>
           </div>
         </div>
         <div class="preview-viewport-wrap">
@@ -385,8 +401,10 @@
   <!-- ===================================================================== -->
   <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <button class="modal-close" id="btn-close-login" aria-label="Закрыть">✕</button>
-      <div class="modal-brand">🔑 Вход владельца</div>
+      <button class="modal-close" id="btn-close-login" aria-label="Закрыть">
+        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-brand">Вход владельца</div>
       <p class="modal-desc">
         Войди со своим GitHub-токеном, чтобы редактировать профиль и публиковать изменения прямо с сайта.
       </p>
@@ -395,18 +413,21 @@
         <div class="two-col">
           <div class="field-group">
             <label for="login-gh-owner">Ник на GitHub</label>
-            <input type="text" id="login-gh-owner" class="field-input" placeholder="timurdev" autocomplete="username">
+            <input type="text" id="login-gh-owner" class="field-input" placeholder="tizuuk" autocomplete="username">
           </div>
           <div class="field-group">
             <label for="login-gh-repo">Репозиторий</label>
-            <input type="text" id="login-gh-repo" class="field-input" placeholder="timurdev.github.io">
+            <input type="text" id="login-gh-repo" class="field-input" placeholder="tizuuk.github.io">
           </div>
         </div>
 
         <div class="field-group">
           <label for="login-gh-token">GitHub Personal Access Token</label>
           <input type="password" id="login-gh-token" class="field-input" placeholder="github_pat_..." autocomplete="current-password">
-          <small class="field-hint">Токен хранится только в твоём браузере и нужен для сохранения в твой репозиторий.</small>
+          <small class="field-hint">
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--ui-accent);text-decoration:underline;">Создать токен на GitHub ↗</a>
+            (доступ: <code>Contents: Read and write</code>).
+          </small>
         </div>
 
         <div id="login-error" class="auth-error hidden"></div>
@@ -417,7 +438,7 @@
       <div class="modal-divider"><span>или</span></div>
 
       <button type="button" class="btn btn-secondary btn-full" id="btn-enter-local-editor">
-        🎨 Открыть редактор локально (без GitHub)
+        Открыть редактор локально (без GitHub)
       </button>
     </div>
   </div>
